@@ -4,11 +4,6 @@ pipeline {
         DOCKER_IMAGE = "yenugaganeshkumarreddy/devops-demo"
     }
     stages {
-        stage('Checkout') {
-            steps {
-                git branch: 'main', url: 'https://github.com'
-            }
-        }
         stage('Build Docker Image') {
             steps {
                 sh 'docker build -t $DOCKER_IMAGE:latest .'
